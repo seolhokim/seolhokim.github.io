@@ -1,4 +1,4 @@
-<a class="top-name" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+<a class="top-name" rel="author" href="{{ "/" | relative_url }}" aria-label="{{ site.title | escape }}"><svg class="face" aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect width="48" height="48" fill="#dbe4ff"/><path d="M8 50c1-11 8-16 16-16s15 5 16 16z" fill="#2b4bc8"/><rect x="21" y="28" width="6" height="7" fill="#f1c7a5"/><circle cx="24" cy="21" r="10" fill="#f1c7a5"/><path d="M13.6 20.5c0-6.6 4.6-10.7 10.4-10.7s10.4 4.1 10.4 10.7c-2.6-3.2-6.4-4.6-10.4-4.6s-7.8 1.4-10.4 4.6z" fill="#1d1a18"/><circle cx="20.6" cy="22.4" r="1.2" fill="#1d1a18"/><circle cx="27.4" cy="22.4" r="1.2" fill="#1d1a18"/></svg><span class="who"><b>{{ site.title | escape }}</b><small>얼추를 만든 사람</small></span></a>
 <nav class="top-nav" aria-label="메뉴">
   {%- assign in_blog = false -%}
   {%- if page.layout == "post" or page.url == "/years/" or page.url == "/tags/" or page.url == "/categories/" -%}{%- assign in_blog = true -%}{%- endif -%}
