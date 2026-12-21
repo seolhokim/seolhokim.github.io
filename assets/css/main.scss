@@ -177,7 +177,7 @@ code, pre, kbd { font-family: var(--mono); }
   .top-nav a { padding: 5px 6px; font-size: 12.5px; }
 }
 
-// ---------- /topics/: a folder tree of topics on the ground, the posts as cards beside it ----------
+// ---------- /topics/: a folder tree of topics on the ground, the posts listed on a sheet beside it ----------
 .archive-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 22px; border-radius: 999px; background: #f1f2f4; }
 .archive-switch a { padding: 6px 14px; border-radius: 999px; color: var(--muted); font-size: 14px; }
 .archive-switch a:hover { color: var(--ink); text-decoration: none; }
@@ -211,25 +211,19 @@ code, pre, kbd { font-family: var(--mono); }
 .blog-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 20px; }
 .blog-head h1 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; }
 .blog-head span { font-size: 14px; color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.card {
-  display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 14px; background: #fff;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, .04); color: var(--ink); transition: box-shadow .15s, transform .15s;
-}
-.card[hidden] { display: none; }
-.card:hover { text-decoration: none; box-shadow: 0 6px 20px rgba(17, 24, 39, .08); transform: translateY(-1px); }
-.card-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
-.card-meta time { font-family: var(--mono); }
-.card-title { font-size: 16.5px; font-weight: 600; line-height: 1.45; }
-.card:hover .card-title { color: var(--accent); }
-.card-desc { font-size: 14px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .card, .tree-head svg { transition: none; } .card:hover { transform: none; } }
+.blog-main.sheet { padding: 34px 44px 30px; }
+.topic { margin: 0 0 30px; }
+.topic[hidden] { display: none; }
+.topic h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 22px 0 4px; font-size: 22px; }
+.topic h2 small { font-size: 13px; font-weight: 400; color: var(--faint); }
+.topic.alone h2 { display: none; }
+@media (prefers-reduced-motion: reduce) { .tree-head svg { transition: none; } }
 @media (max-width: 760px) {
   .blog { gap: 12px; }
   .tree { position: static; max-height: none; max-width: none; flex-basis: 100%; padding: 0; }
   .tree-title { display: none; }
   .blog-head h1 { font-size: 27px; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
+  .blog-main.sheet { padding: 24px 20px; }
 }
 @media (max-width: 640px) {
   .archive-switch { margin-bottom: 16px; }

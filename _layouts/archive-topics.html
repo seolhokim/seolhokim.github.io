@@ -51,36 +51,40 @@ layout: default
     <div class="tree-more"><a href="{{ '/years/' | relative_url }}">연도별</a><a href="{{ '/tags/' | relative_url }}">태그</a></div>
   </nav>
 
-  <div class="blog-main">
+  <div class="blog-main sheet">
     <div class="crumb" id="crumb">블로그</div>
     <div class="blog-head">
       <h1 id="topic-name">모든 글</h1>
       <span id="topic-en">{{ site.posts.size }}편</span>
     </div>
-    <div class="cards">
-      {%- for post in site.posts -%}
-        {%- assign tid = ids[forloop.index0] -%}
-        {%- assign topic = topics | where: "id", tid | first -%}
-        <a class="card" href="{{ post.url | relative_url }}" data-topic="{{ tid }}">
-          <span class="card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><span>{{ topic.name }}</span></span>
-          <span class="card-title">{{ post.title | escape }}</span>
-          {%- if post.description -%}<span class="card-desc">{{ post.description | strip_html | escape }}</span>{%- endif -%}
-        </a>
-      {%- endfor -%}
-    </div>
+    {%- for t in shown -%}
+      {%- capture list -%}
+        {%- for post in site.posts -%}
+          {%- if ids[forloop.index0] == t.id -%}
+          <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if list contains "<li>" -%}
+      <section class="topic" data-topic="{{ t.id }}">
+        <h2><span>{{ t.name }}</span> <small>{{ t.en }}</small></h2>
+        <ul class="post-list-by-taxonomy">{{ list }}</ul>
+      </section>
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 </div>
 
 <script>
 (function () {
   var links = document.querySelectorAll('.tree [data-topic]');
-  var cards = document.querySelectorAll('.cards .card');
+  var cards = document.querySelectorAll('.blog-main .topic');
   var name = document.getElementById('topic-name'), en = document.getElementById('topic-en'), crumb = document.getElementById('crumb');
-  var total = cards.length;
+  var total = {{ site.posts.size }};
   function show(id) {
     var link = document.querySelector('.tree-items [data-topic="' + id + '"]');
     if (!link) id = 'all';
-    cards.forEach(function (c) { c.hidden = id !== 'all' && c.dataset.topic !== id; });
+    cards.forEach(function (c) { c.hidden = id !== 'all' && c.dataset.topic !== id; c.classList.toggle('alone', id !== 'all'); });
     links.forEach(function (a) { if (a.dataset.topic === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     if (link) {
       name.textContent = link.dataset.name; en.textContent = link.dataset.en;
