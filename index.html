@@ -67,16 +67,16 @@ let got = 0;
 async function grab(url) {
   const r = await fetch(url), parts = [];
   const reader = r.body.getReader();
-  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; set(0.85 * Math.min(1, got / 4597928)); }
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; set(0.85 * Math.min(1, got / 4598075)); }
   return await new Blob(parts).arrayBuffer();
 }
 addEventListener("walk:progress", (e) => set(0.85 + 0.15 * e.detail.done));
 const names = ['models.glb', 'around.glb', 'facts.json', 'around.json', 'tops.bin'];
 try {
-  const [, ...bufs] = await Promise.all([grab("./assets/walk-BY1cf5Ev.js"), ...names.map((n) => grab("./" + n + ".gz"))]);
+  const [, ...bufs] = await Promise.all([grab("./assets/walk-B6BJcEZ8.js"), ...names.map((n) => grab("./" + n + ".gz"))]);
   globalThis.__walk = Object.fromEntries(names.map((n, i) => [n, bufs[i]]));
 } catch {}
-await import("./assets/walk-BY1cf5Ev.js");
+await import("./assets/walk-B6BJcEZ8.js");
 </script>
 </body>
 </html>
