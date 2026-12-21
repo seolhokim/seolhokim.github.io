@@ -164,3 +164,7 @@ code, pre, kbd { font-family: var(--mono); }
 
 // The whoami page and the other plain pages.
 .contact { color: var(--muted); }
+
+// Lists of posts and of years, categories or tags sit flush with the page, not indented as a post's bullets are.
+.post-content .taxonomies, .post-content .post-list-by-taxonomy { padding-left: 0; }
+.post-content .post-list-by-taxonomy li { margin: 0; }
