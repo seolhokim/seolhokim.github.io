@@ -177,22 +177,61 @@ code, pre, kbd { font-family: var(--mono); }
   .top-nav a { padding: 5px 6px; font-size: 12.5px; }
 }
 
-// ---------- /topics/: posts by topic, and the switch between topic, year and tag views ----------
+// ---------- /topics/: a folder tree of topics on the ground, the posts as cards beside it ----------
 .archive-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 22px; border-radius: 999px; background: #f1f2f4; }
 .archive-switch a { padding: 6px 14px; border-radius: 999px; color: var(--muted); font-size: 14px; }
 .archive-switch a:hover { color: var(--ink); text-decoration: none; }
 .archive-switch a[aria-current] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
-.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 30px; scroll-margin-top: 90px; }
-.topic-group { width: 100%; margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--faint); }
-.topic-chips .taxonomy.on { background: var(--ink); color: #fff; }
-.topic-chips .taxonomy.on .taxonomy-count { color: #cbd5e1; }
-.topic { scroll-margin-top: 90px; margin: 0 0 34px; }
-.topic h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
-.topic h2 small { font-size: 13px; font-weight: 400; color: var(--faint); }
+
+.page.bare { max-width: 1240px; }
+.blog { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding-bottom: 20px; }
+.tree { flex: 1 1 230px; max-width: 260px; min-width: 210px; padding: 8px 0 0 4px; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+.tree-title { font-size: 22px; font-weight: 700; padding: 0 8px 12px; }
+.tree a, .tree-head {
+  display: flex; width: 100%; gap: 8px; align-items: center; border: 0; background: transparent;
+  padding: 6px 10px; border-radius: 8px; font: inherit; font-size: 14.5px; line-height: 1.5; color: #374151; text-align: left; cursor: pointer;
+}
+.tree a > span:first-child, .tree-head > span:first-of-type { flex: 1; }
+.tree a:hover, .tree-head:hover { color: var(--ink); text-decoration: none; background: rgba(255, 255, 255, .6); }
+.tree a[aria-current] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(17, 24, 39, .05); }
+.tree .n { font-family: var(--mono); font-size: 12px; font-weight: 400; color: #5b6472; }
+.tree-all { font-size: 15px !important; }
+.tree-group { margin-top: 4px; }
+.tree-head { font-size: 15px; font-weight: 600; color: var(--ink); padding-left: 6px; }
+.tree-head svg { flex: none; transition: transform .15s; }
+.tree-head[aria-expanded="true"] svg { transform: rotate(90deg); }
+.tree-items { margin: 2px 0 6px 15px; padding-left: 8px; border-left: 1px solid #cfd4da; }
+.tree-head[aria-expanded="false"] + .tree-items { display: none; }
+.tree-more { display: flex; gap: 14px; margin: 18px 10px 0; font-size: 13px; }
+.tree-more a { display: inline; width: auto; padding: 0; color: var(--muted); }
+.tree-more a:hover { background: none; text-decoration: underline; }
+
+.blog-main { flex: 999 1 560px; min-width: 0; scroll-margin-top: 80px; }
+.crumb { font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+.blog-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+.blog-head h1 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; }
+.blog-head span { font-size: 14px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 14px; background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .04); color: var(--ink); transition: box-shadow .15s, transform .15s;
+}
+.card[hidden] { display: none; }
+.card:hover { text-decoration: none; box-shadow: 0 6px 20px rgba(17, 24, 39, .08); transform: translateY(-1px); }
+.card-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+.card-meta time { font-family: var(--mono); }
+.card-title { font-size: 16.5px; font-weight: 600; line-height: 1.45; }
+.card:hover .card-title { color: var(--accent); }
+.card-desc { font-size: 14px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .card, .tree-head svg { transition: none; } .card:hover { transform: none; } }
+@media (max-width: 760px) {
+  .blog { gap: 12px; }
+  .tree { position: static; max-height: none; max-width: none; flex-basis: 100%; padding: 0; }
+  .tree-title { display: none; }
+  .blog-head h1 { font-size: 27px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) {
-  .topic-chips { gap: 6px; margin-bottom: 24px; }
-  .topic-chips .taxonomy { padding: 4px 10px; gap: 6px; font-size: 13px; }
-  .topic-group { margin-top: 6px; }
   .archive-switch { margin-bottom: 16px; }
   .post-list-by-taxonomy li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .post-list-by-taxonomy time { font-size: 12px; }

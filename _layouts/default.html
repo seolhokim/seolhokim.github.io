@@ -7,8 +7,8 @@
     <header class="top">
       {% include header.html %}
     </header>
-    <div class="page{% if page.toc %} with-toc{% endif %}">
-      <main class="sheet" id="site-main" aria-label="Content">
+    <div class="page{% if page.toc %} with-toc{% endif %}{% if page.bare %} bare{% endif %}">
+      <main class="{% if page.bare %}bare-main{% else %}sheet{% endif %}" id="site-main" aria-label="Content">
         {{ content }}
       </main>
       {% if page.toc %}
