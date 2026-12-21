@@ -1,10 +1,12 @@
 <a class="top-name" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
 <nav class="top-nav" aria-label="메뉴">
+  {%- assign in_blog = false -%}
+  {%- if page.layout == "post" or page.url == "/years/" or page.url == "/tags/" or page.url == "/categories/" -%}{%- assign in_blog = true -%}{%- endif -%}
   {%- for nav in site.data.navigation -%}
     {%- if nav.url contains "://" -%}
       <a href="{{ nav.url }}">{{ nav.title | escape }}</a>
     {%- else -%}
-      <a href="{{ nav.url | relative_url }}"{% if page.url == nav.url %} aria-current="page"{% endif %}>{{ nav.title | escape }}</a>
+      <a href="{{ nav.url | relative_url }}"{% if page.url == nav.url or in_blog and nav.url == "/topics/" %} aria-current="page"{% endif %}>{{ nav.title | escape }}</a>
     {%- endif -%}
   {%- endfor -%}
 </nav>

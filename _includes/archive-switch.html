@@ -1,0 +1,5 @@
+<nav class="archive-switch" aria-label="글 목록 보기">
+  <a href="{{ '/topics/' | relative_url }}"{% if page.url == '/topics/' %} aria-current="page"{% endif %}>주제별</a>
+  <a href="{{ '/years/' | relative_url }}"{% if page.url == '/years/' %} aria-current="page"{% endif %}>연도별</a>
+  <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a>
+</nav>

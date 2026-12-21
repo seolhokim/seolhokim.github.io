@@ -1,0 +1,77 @@
+---
+layout: page
+---
+
+{% include archive-switch.html %}
+
+{{ content }}
+
+{%- comment -%} Each post's topic, in the order of site.posts: the first topic sharing one of its tags, else etc. {%- endcomment -%}
+{%- assign topics = site.data.topics -%}
+{%- assign ids = "" -%}
+{%- for post in site.posts -%}
+  {%- assign tid = "etc" -%}
+  {%- assign found = false -%}
+  {%- for t in topics -%}
+    {%- unless found -%}
+      {%- for tag in t.tags -%}
+        {%- if post.tags contains tag -%}{%- assign tid = t.id -%}{%- assign found = true -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- assign ids = ids | append: tid | append: "," -%}
+{%- endfor -%}
+{%- assign ids = ids | split: "," -%}
+{%- assign shown = topics | sort: "order" -%}
+
+<div class="topic-chips">
+  <a class="taxonomy" href="#all" data-topic="all"><span>전체</span><span class="taxonomy-count">{{ site.posts.size }}</span></a>
+  {%- assign group = "" -%}
+  {%- for t in shown -%}
+    {%- assign n = 0 -%}
+    {%- for id in ids -%}{%- if id == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if n > 0 -%}
+      {%- if t.group != group -%}{%- assign group = t.group -%}<span class="topic-group">{{ group }}</span>{%- endif -%}
+      <a class="taxonomy" href="#{{ t.id }}" data-topic="{{ t.id }}"><span>{{ t.name }}</span><span class="taxonomy-count">{{ n }}</span></a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{%- for t in shown -%}
+  {%- capture list -%}
+    {%- for post in site.posts -%}
+      {%- if ids[forloop.index0] == t.id -%}
+      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if list contains "<li>" -%}
+  <section class="topic" id="{{ t.id }}" data-topic="{{ t.id }}">
+    <h2><span>{{ t.name }}</span> <small>{{ t.en }}</small></h2>
+    <ul class="post-list-by-taxonomy">{{ list }}</ul>
+  </section>
+  {%- endif -%}
+{%- endfor -%}
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.topic-chips [data-topic]');
+  var parts = document.querySelectorAll('section.topic');
+  function show(id, scroll) {
+    var known = false;
+    parts.forEach(function (s) { if (s.dataset.topic === id) known = true; });
+    if (!known) id = 'all';
+    parts.forEach(function (s) { s.hidden = id !== 'all' && s.dataset.topic !== id; });
+    chips.forEach(function (c) { c.classList.toggle('on', c.dataset.topic === id); });
+    if (scroll) document.querySelector('.topic-chips').scrollIntoView({ block: 'start' });
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      history.replaceState(null, '', c.dataset.topic === 'all' ? location.pathname : '#' + c.dataset.topic);
+      show(c.dataset.topic, false);
+    });
+  });
+  show(location.hash.slice(1) || 'all', false);
+})();
+</script>

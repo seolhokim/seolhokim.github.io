@@ -1,0 +1,75 @@
+# Topics for /topics/. A post goes to the first topic in this list that shares one of its tags,
+# so the specific topics come before 강화학습 일반 (whose tags every RL post carries).
+# order: where the topic is shown on the page.
+- id: combinatorial-optimization
+  name: 조합 최적화
+  en: Combinatorial Optimization
+  group: 강화학습
+  order: 9
+  tags: [Combinatorial Optimization]
+- id: distributed-rl
+  name: 분산 학습
+  en: Distributed RL
+  group: 강화학습
+  order: 7
+  tags: [Distributed RL]
+- id: multi-agent
+  name: 멀티 에이전트
+  en: Multi-Agent RL
+  group: 강화학습
+  order: 6
+  tags: [Multi-Agent RL]
+- id: model-based
+  name: 모델 기반
+  en: Model-based
+  group: 강화학습
+  order: 3
+  tags: [Model-based]
+- id: exploration
+  name: 탐험
+  en: Exploration
+  group: 강화학습
+  order: 2
+  tags: [Exploration]
+- id: offline-inverse
+  name: 오프라인, 역강화학습
+  en: Offline RL, Inverse RL
+  group: 강화학습
+  order: 4
+  tags: [offline-rl, Inverse RL]
+- id: unsupervised
+  name: 비지도, 자기지도
+  en: Unsupervised, Self-Supervised
+  group: 강화학습
+  order: 5
+  tags: [UnSupervised Learning, Self-Supervised Learning, Human-in-the-loop]
+- id: action-space
+  name: 행동 공간
+  en: Action Space
+  group: 강화학습
+  order: 8
+  tags: [Action Space]
+- id: rl-basics
+  name: 강화학습 일반
+  en: Reinforcement Learning
+  group: 강화학습
+  order: 1
+  tags: [Reinforcement Learning, Value-based, Policy-based, Temporal Difference Learning, Policy Adaption, Multi-Objective]
+- id: linear-algebra
+  name: 선형대수
+  en: Linear Algebra
+  group: 수학
+  order: 10
+  tags: [Linear Algebra]
+- id: deep-learning
+  name: 딥러닝
+  en: Deep Learning
+  group: 그 밖의 글
+  order: 11
+  tags: [Deep Learning, Pytorch]
+- id: etc
+  name: 기타
+  en: Bigdata, 회고
+  group: 그 밖의 글
+  order: 12
+  tags: []

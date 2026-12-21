@@ -171,7 +171,29 @@ code, pre, kbd { font-family: var(--mono); }
 
 // On a phone the name and the whole menu fit on one line.
 @media (max-width: 640px) {
-  .top { padding: 10px; }
-  .top-name { padding: 7px 11px; font-size: 15px; }
-  .top-nav a { padding: 5px 8px; font-size: 13px; }
+  .top { padding: 10px 8px; gap: 8px 6px; }
+  .top-name { padding: 6px 10px; font-size: 15px; }
+  .top-nav { gap: 0; }
+  .top-nav a { padding: 5px 6px; font-size: 12.5px; }
+}
+
+// ---------- /topics/: posts by topic, and the switch between topic, year and tag views ----------
+.archive-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 22px; border-radius: 999px; background: #f1f2f4; }
+.archive-switch a { padding: 6px 14px; border-radius: 999px; color: var(--muted); font-size: 14px; }
+.archive-switch a:hover { color: var(--ink); text-decoration: none; }
+.archive-switch a[aria-current] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 30px; scroll-margin-top: 90px; }
+.topic-group { width: 100%; margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--faint); }
+.topic-chips .taxonomy.on { background: var(--ink); color: #fff; }
+.topic-chips .taxonomy.on .taxonomy-count { color: #cbd5e1; }
+.topic { scroll-margin-top: 90px; margin: 0 0 34px; }
+.topic h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+.topic h2 small { font-size: 13px; font-weight: 400; color: var(--faint); }
+@media (max-width: 640px) {
+  .topic-chips { gap: 6px; margin-bottom: 24px; }
+  .topic-chips .taxonomy { padding: 4px 10px; gap: 6px; font-size: 13px; }
+  .topic-group { margin-top: 6px; }
+  .archive-switch { margin-bottom: 16px; }
+  .post-list-by-taxonomy li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .post-list-by-taxonomy time { font-size: 12px; }
 }

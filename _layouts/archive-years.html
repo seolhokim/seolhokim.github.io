@@ -2,6 +2,8 @@
 layout: page
 ---
 
+{% include archive-switch.html %}
+
 {{ content }}
 
 {%- assign taxonomies = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
