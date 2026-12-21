@@ -168,3 +168,10 @@ code, pre, kbd { font-family: var(--mono); }
 // Lists of posts and of years, categories or tags sit flush with the page, not indented as a post's bullets are.
 .post-content .taxonomies, .post-content .post-list-by-taxonomy { padding-left: 0; }
 .post-content .post-list-by-taxonomy li { margin: 0; }
+
+// On a phone the name and the whole menu fit on one line.
+@media (max-width: 640px) {
+  .top { padding: 10px; }
+  .top-name { padding: 7px 11px; font-size: 15px; }
+  .top-nav a { padding: 5px 8px; font-size: 13px; }
+}
