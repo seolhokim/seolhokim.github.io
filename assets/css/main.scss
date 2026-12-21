@@ -1,4 +1,166 @@
 ---
 ---
 
-@import "hamilton/main";
+// The blog in the home page's look: IBM Plex Sans KR, a pale grey ground like the walk's map, the name and the menu as
+// white pills at the top, each page on a white sheet; code dark, as the walk's loading card.
+
+:root {
+  --ground: #eef0f2;
+  --sheet: #ffffff;
+  --ink: #111827;
+  --muted: #4b5563;
+  --faint: #6b7280;
+  --line: #e5e7eb;
+  --accent: #2b4bc8;
+  --code-bg: #141618;
+  --code-ink: #e5e7eb;
+  --inline-code: #f1f2f4;
+  --sans: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; }
+
+// ---------- the top: the name and the menu ----------
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center;
+  padding: 14px 20px;
+  background: linear-gradient(var(--ground) 60%, rgba(238, 240, 242, 0));
+}
+.top-name {
+  padding: 8px 14px; border-radius: 999px; background: var(--sheet);
+  color: var(--ink); font-weight: 700; font-size: 17px; box-shadow: 0 4px 14px rgba(17, 24, 39, .06);
+}
+.top-name:hover { text-decoration: none; }
+.top-nav {
+  display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--sheet); box-shadow: 0 4px 14px rgba(17, 24, 39, .06);
+}
+.top-nav a { padding: 6px 14px; border-radius: 999px; color: #1f2937; font-size: 14px; font-weight: 500; }
+.top-nav a:hover, .top-nav a[aria-current="page"] { background: var(--ink); color: #fff; text-decoration: none; }
+.top a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+// ---------- the page: a sheet, and on long posts the contents beside it ----------
+.page { max-width: 880px; margin: 8px auto 0; padding: 0 16px; }
+.page.with-toc { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+.sheet {
+  min-width: 0; background: var(--sheet); border-radius: 18px; padding: 44px 52px 40px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .04);
+}
+.toc-side {
+  position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto;
+  background: var(--sheet); border-radius: 18px; padding: 18px 20px;
+}
+.toc-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--faint); }
+.toc-nav ul { list-style: none; margin: 0; padding: 0; }
+.toc-nav ul ul { padding-left: 12px; }
+.toc-nav li { margin: 0; }
+.toc-nav a { display: block; padding: 4px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.toc-nav a:hover { color: var(--ink); text-decoration: none; }
+@media (max-width: 1100px) {
+  .page.with-toc { display: block; max-width: 880px; }
+  .toc-side { display: none; }
+}
+@media (max-width: 640px) {
+  .sheet { padding: 28px 20px; border-radius: 14px; }
+  .page { padding: 0 10px; }
+}
+
+.foot { max-width: 880px; margin: 28px auto 40px; padding: 0 20px; text-align: center; color: var(--faint); font-size: 13px; }
+.foot p { margin: 0; }
+
+// ---------- a post ----------
+.post-header { margin-bottom: 18px; }
+.post-title { margin: 0; font-size: 34px; line-height: 1.3; letter-spacing: -.01em; font-weight: 700; }
+.post-meta { margin: 10px 0 0; color: var(--faint); font-size: 14px; }
+.post-lead { margin: 0 0 28px; padding: 16px 18px; border-radius: 12px; background: #f6f7f9; color: var(--muted); font-size: 15px; }
+.post-content { font-size: 17px; line-height: 1.85; overflow-wrap: break-word; }
+.post-content h1, .post-content h2, .post-content h3, .post-content h4 { line-height: 1.35; letter-spacing: -.01em; }
+.post-content h1 { font-size: 28px; margin: 2em 0 .6em; }
+.post-content h2 { font-size: 25px; margin: 2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+.post-content h3 { font-size: 20px; margin: 1.6em 0 .5em; }
+.post-content h4 { font-size: 17px; margin: 1.4em 0 .4em; }
+.post-content p, .post-content ul, .post-content ol { margin: 0 0 1.1em; }
+.post-content ul, .post-content ol { padding-left: 1.4em; }
+.post-content li { margin: .25em 0; }
+.post-content img { display: block; margin: 1.2em auto; border-radius: 10px; }
+.post-content hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.post-content blockquote { margin: 1.2em 0; padding: 14px 18px; border-radius: 12px; background: #f6f7f9; color: var(--muted); }
+.post-content blockquote > :last-child { margin-bottom: 0; }
+.post-content table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 15px; display: block; overflow-x: auto; }
+.post-content th, .post-content td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.post-content th { font-weight: 600; }
+.post-content mjx-container[display="true"], .post-content .MathJax_Display { overflow-x: auto; overflow-y: hidden; }
+
+// Code: dark, as the walk's loading card.
+code, pre, kbd { font-family: var(--mono); }
+.post-content :not(pre) > code { padding: .12em .4em; border-radius: 6px; background: var(--inline-code); font-size: .88em; }
+.post-content pre, .post-content .highlight {
+  margin: 1.2em 0; border-radius: 12px; background: var(--code-bg); color: var(--code-ink);
+  font-size: 14px; line-height: 1.6; overflow-x: auto;
+}
+.post-content pre { padding: 16px 18px; }
+.post-content .highlight pre { margin: 0; background: none; }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #8b929c; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .ow { color: #93b4ff; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se { color: #a7e3b8; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .il { color: #f6b3a6; }
+.highlight .nf, .highlight .fm { color: #f5d98b; }
+.highlight .nb, .highlight .bp { color: #c9b6ff; }
+.highlight .nc, .highlight .nn { color: #f5d98b; }
+.highlight .o, .highlight .p { color: #d1d5db; }
+.highlight .err { color: inherit; background: none; }
+
+// Its categories, tags, and the posts before and after.
+.post-footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+.post-footer .post-meta { margin: 0 0 10px; }
+.post-taxonomies { display: inline-flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.post-taxonomies a {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; background: #f1f2f4; color: var(--muted); font-size: 13px;
+}
+.post-taxonomies a:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.post-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.post-pagination a {
+  display: block; padding: 14px 16px; border-radius: 12px; background: #f6f7f9; color: var(--ink);
+}
+.post-pagination a:hover { background: #eceef1; text-decoration: none; }
+.post-next { grid-column: 2; text-align: right; }
+.post-pagination-label { display: block; font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+.post-pagination-title { font-size: 15px; font-weight: 500; line-height: 1.45; }
+@media (max-width: 640px) { .post-pagination { grid-template-columns: minmax(0, 1fr); } .post-next { grid-column: 1; } }
+
+// ---------- lists of posts: by year, category or tag ----------
+.taxonomies-wrapper { margin: 8px 0 28px; }
+.taxonomies { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.taxonomy {
+  display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px;
+  background: #f1f2f4; color: var(--ink); font-size: 14px;
+}
+.taxonomy:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.taxonomy-count { color: var(--faint); font-size: 12px; }
+.taxonomy:hover .taxonomy-count { color: #cbd5e1; }
+.sheet > h2, .post-content > h2[id] { scroll-margin-top: 90px; }
+.post-list-by-taxonomy { list-style: none; margin: 0 0 8px; padding: 0; }
+.post-list-by-taxonomy li {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.post-list-by-taxonomy time { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.post-list-by-taxonomy a { color: var(--ink); font-size: 16px; line-height: 1.5; }
+.post-list-by-taxonomy a:hover { color: var(--accent); text-decoration: none; }
+
+// The whoami page and the other plain pages.
+.contact { color: var(--muted); }

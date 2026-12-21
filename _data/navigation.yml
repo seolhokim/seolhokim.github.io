@@ -1,10 +1,8 @@
-- title: Home
+- title: whoami
   url: /
-- title: Projects
-  url: /projects/
-- title: Categories
-  url: /categories/
-- title: Tags
-  url: /tags/
-- title: Gather
-  url: https://gather.town/app/lcrsnGAOB1IeuQ6V/seolhokim
+- title: 블로그
+  url: /years/
+- title: github
+  url: https://github.com/seolhokim
+- title: linkedin
+  url: https://www.linkedin.com/in/%EC%84%A4%ED%98%B8-%EA%B9%80-796603197/

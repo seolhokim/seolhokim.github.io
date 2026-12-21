@@ -1,32 +1,24 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
   <head>
     {% include head.html %}
   </head>
-
   <body>
-    <div class="site-container">
-      <header class="site-header">
-        {% include header.html %}
-      </header>
-      
-      <div class="site-body wrapper">
-        <aside class="site-sidebar" id="site-sidebar">
-          {% if page.toc %}
-            {% include sidebar-toc.html %}
-          {% else %}
-            {% include sidebar.html %}
-          {% endif %}
+    <header class="top">
+      {% include header.html %}
+    </header>
+    <div class="page{% if page.toc %} with-toc{% endif %}">
+      <main class="sheet" id="site-main" aria-label="Content">
+        {{ content }}
+      </main>
+      {% if page.toc %}
+        <aside class="toc-side" aria-label="목차">
+          {% include sidebar-toc.html %}
         </aside>
-        <main class="site-main" id="site-main" aria-label="Content" tabindex="1">
-          {{ content }}
-          <footer class="site-footer">
-            {% include footer.html %}
-          </footer>
-        </main>
-      </div>
+      {% endif %}
     </div>
+    <footer class="foot">
+      {% include footer.html %}
+    </footer>
   </body>
-
 </html>

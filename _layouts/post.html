@@ -41,7 +41,6 @@ layout: default
   <footer class="post-footer">
     {% if page.categories.size > 0 %}
       <div class="post-meta">
-        <i class="fas fa-folder"></i>
         <ul class="post-taxonomies post-categories">
           {% assign categories = page.categories | sort %}
           {% for category in categories %}
@@ -56,7 +55,6 @@ layout: default
 
     {% if page.tags.size > 0 %}
       <div class="post-meta">
-        <i class="fas fa-tags"></i>
         <ul class="post-taxonomies post-tags">
           {% assign tags = page.tags | sort %}
           {% for tag in tags %}
@@ -72,18 +70,18 @@ layout: default
     <nav class="post-pagination" role="navigation">
       {% if page.previous %}
         <a class="post-previous" href="{{ page.previous.url | relative_url }}">
-          <h4 class="post-pagination-label">Prev</h4>
+          <span class="post-pagination-label">이전 글</span>
           <span class="post-pagination-title">
-            <i class="fas fa-arrow-left"></i> {{ page.previous.title | markdownify | strip_html }}
+            {{ page.previous.title | markdownify | strip_html }}
           </span>
         </a>
       {% endif %}
 
       {% if page.next %}
         <a class="post-next" href="{{ page.next.url | relative_url }}">
-          <h4 class="post-pagination-label">Next</h4>
+          <span class="post-pagination-label">다음 글</span>
           <span class="post-pagination-title">
-            {{ page.next.title | markdownify | strip_html }} <i class="fas fa-arrow-right"></i>
+            {{ page.next.title | markdownify | strip_html }}
           </span>
         </a>
       {% endif %}
