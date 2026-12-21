@@ -16,8 +16,6 @@ paginate: 10
 # Google Analytics (GA4 measurement ID; the old UA-138161375-1 property stopped collecting on 2023-07-01)
 google_analytics: "G-ZYNZMXWNJV"
 
-# Disqus
-disqus: https-seolhokim-github-io
 
 # Webmaster verification — uncomment and fill in after registering each console.
 # webmaster_verifications:          # rendered by jekyll-seo-tag
