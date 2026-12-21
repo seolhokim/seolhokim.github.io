@@ -42,7 +42,7 @@ description: "김설호(Seolho Kim)의 기술 블로그. 서울에서 강화학�
 <div id="say" hidden role="dialog" aria-label="빨간 옷 입은 사람과 대화"><div class="who"><b data-i18n="who">빨간 옷</b><span id="say-n"></span></div><p id="say-text" aria-live="polite"></p><span class="next"><span class="on-keys" data-i18n="nextKeys">F, Space, Enter로 넘기기</span><span class="on-touch" data-i18n="nextTouch">눌러서 넘기기</span></span></div>
 <div id="lang" role="group" aria-label="언어, Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">EN</button></div>
 <div id="card">
-  <h1 data-i18n="title">빨간 옷 입은 5명을 찾아라</h1>
+  <h1 data-i18n="title">얼추 타운</h1>
   <div id="bar"><div class="track"><div id="fill"></div></div><div class="row"><span id="tip"></span><span id="pct">0%</span></div></div>
   <button id="go">Press any key</button>
 </div>
@@ -51,10 +51,10 @@ description: "김설호(Seolho Kim)의 기술 블로그. 서울에서 강화학�
 // walk's own words (where one is, what the people in red say) follow on the "walk:lang" event.
 (function () {
   var T = {
-    ko: { title: "빨간 옷 입은 5명을 찾아라", jump: "점프", ulchu: "얼추", blog: "블로그", talk: "말 걸기", who: "빨간 옷", nextKeys: "F, Space, Enter로 넘기기", nextTouch: "눌러서 넘기기",
+    ko: { title: "얼추 타운", jump: "점프", ulchu: "얼추", blog: "블로그", talk: "말 걸기", who: "빨간 옷", nextKeys: "F, Space, Enter로 넘기기", nextTouch: "눌러서 넘기기",
       keys: "WASD나 방향키로 걷기, 스페이스바로 점프, F로 말 걸기, 드래그로 돌리고 기울이기",
       tips: ["빨간 옷 입은 사람에게 다가가 F를 눌러 보세요", "얼추는 땅을 고르면 지을 수 있는 건물을 그려 줘요", "이 건물은 얼추가 실제 땅에 법규에 맞게 그린 거예요", "건물과 맵을 벗어나보세요!", "스페이스바로 점프해서 창문 밖으로 나갈 수 있어요", "달리다가 점프하면 더 멀리 뛰어요", "옆 건물 지붕에도 올라설 수 있어요"] },
-    en: { title: "Find the 5 people in red", jump: "Jump", ulchu: "Ulchu", blog: "Blog", talk: "Talk", who: "In red", nextKeys: "F, Space or Enter for more", nextTouch: "Tap for more",
+    en: { title: "Ulchu Town", jump: "Jump", ulchu: "Ulchu", blog: "Blog", talk: "Talk", who: "In red", nextKeys: "F, Space or Enter for more", nextTouch: "Tap for more",
       keys: "WASD or arrows to walk, space to jump, F to talk, drag to turn and tilt",
       tips: ["Walk up to someone in red and press F", "Pick a lot, and Ulchu draws the building you can build on it", "Ulchu drew this building on a real lot, within the law", "Try leaving the building and the map!", "Jump out of a window with the space bar", "Jump on the run to go further", "You can stand on the roofs next door too"] }
   };
